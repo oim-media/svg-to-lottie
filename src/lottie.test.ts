@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { describe, it, expect } from "vitest";
-import { parseSvg } from "./svg-shapes";
-import { toLottieDoc, parseColor } from "./lottie";
+import { parseSvg } from "./svg-shapes.js";
+import { toLottieDoc, parseColor } from "./lottie.js";
 
 const svg = (body: string, attrs = 'viewBox="0 0 24 24"') => `<svg xmlns="http://www.w3.org/2000/svg" ${attrs}>${body}</svg>`;
 const doc = (body: string, attrs?: string) => toLottieDoc(parseSvg(svg(body, attrs)), 60);

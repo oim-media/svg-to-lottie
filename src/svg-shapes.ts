@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { normalizePathData, type PathOp } from "./path-data";
+import { normalizePathData, type PathOp } from "./path-data.js";
 
 export type LineCap = "butt" | "round" | "square";
 export type LineJoin = "miter" | "round" | "bevel";

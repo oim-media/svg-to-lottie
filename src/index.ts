@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { parseSvg } from "./svg-shapes";
-import { toLottieDoc, type LottieDoc } from "./lottie";
-import { applyPreset, PRESETS, type Preset } from "./presets";
+import { parseSvg } from "./svg-shapes.js";
+import { toLottieDoc, type LottieDoc } from "./lottie.js";
+import { applyPreset, PRESETS, type Preset } from "./presets.js";
 
-export { parseSvg, type ParsedSvg, type ShapeItem } from "./svg-shapes";
-export { toLottieDoc, parseColor, opsToBeziers, type LottieDoc } from "./lottie";
-export { applyPreset, PRESETS, type Preset } from "./presets";
-export { normalizePathData, type PathOp } from "./path-data";
+export { parseSvg, type ParsedSvg, type ShapeItem } from "./svg-shapes.js";
+export { toLottieDoc, parseColor, opsToBeziers, type LottieDoc } from "./lottie.js";
+export { applyPreset, PRESETS, type Preset } from "./presets.js";
+export { normalizePathData, type PathOp } from "./path-data.js";
 
 export interface SvgToLottieResult {
   lottie: LottieDoc;

@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Xue Studios LLC. SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svg-to-lottie demo</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; color: #1a1a1a; }
+  textarea { width: 100%; height: 7rem; font: 13px ui-monospace, monospace; }
+  .row { display: flex; gap: .75rem; align-items: center; margin: .75rem 0; flex-wrap: wrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+  .cell { border: 1px solid #ddd; border-radius: 8px; padding: .5rem; text-align: center; }
+  .cell div { width: 96px; height: 96px; margin: 0 auto; }
+  #warnings { color: #9a3412; }
+</style>
+</head>
+<body>
+<h1>svg-to-lottie</h1>
+<p>Paste an SVG icon. Every preset plays below with lottie-web. <button id="download">Download the selected preset</button></p>
+<textarea id="svg" aria-label="SVG source"></textarea>
+<div class="row">
+  <label>Colour for currentColor <input id="color" type="text" value="#1a1a1a" size="8"></label>
+  <label>Download preset <select id="preset"></select></label>
+</div>
+<p id="warnings" role="status"></p>
+<div class="grid" id="grid"></div>
+<script src="../node_modules/lottie-web/build/player/lottie.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/lottie-web@5.13.0/build/player/lottie.min.js'"></script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

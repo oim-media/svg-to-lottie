@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { describe, it, expect } from "vitest";
-import { svgToLottie, PRESETS, type Preset } from "./index";
+import { svgToLottie, PRESETS, type Preset } from "./index.js";
 
 const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/><circle cx="12" cy="12" r="8"/></svg>';
 const filled = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="#ff0000"/></svg>';

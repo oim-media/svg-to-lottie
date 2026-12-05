@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { normalizePathData, transformPathData } from "./path-data";
+import { normalizePathData, transformPathData } from "./path-data.js";
 
 /** Asserts a normalized argument list, tolerating floating-point noise in trig and thirds. */
 const near = (actual: number[] | undefined, expected: number[]) => {

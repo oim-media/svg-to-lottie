@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { PathOp } from "./path-data";
-import type { ParsedSvg, ShapeItem } from "./svg-shapes";
+import type { PathOp } from "./path-data.js";
+import type { ParsedSvg, ShapeItem } from "./svg-shapes.js";
 
 /** A Lottie value: static (`a: 0`) or keyframed (`a: 1`). */
 export type Prop<T> = { a: 0; k: T } | { a: 1; k: Keyframe[] };

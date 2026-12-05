@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Keyframe, LottieDoc, Prop, ShapeElement } from "./lottie";
+import type { Keyframe, LottieDoc, Prop, ShapeElement } from "./lottie.js";
 
 export type Preset = "draw" | "hop" | "wiggle" | "pulse" | "spin" | "float" | "drop" | "draw-then-pulse";
 

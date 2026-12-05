@@ -6,18 +6,37 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=22" },
-  "repository": { "type": "git", "url": "git+https://github.com/oim-media/svg-to-lottie.git" },
-  "keywords": ["svg", "lottie", "animation", "icons", "bodymovin"],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oim-media/svg-to-lottie.git"
+  },
+  "keywords": [
+    "svg",
+    "lottie",
+    "animation",
+    "icons",
+    "bodymovin"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "devDependencies": {
+    "lottie-web": "5.13.0",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   },
