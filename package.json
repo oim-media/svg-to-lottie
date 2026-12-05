@@ -1,0 +1,25 @@
+{
+  "name": "@oim-media/svg-to-lottie",
+  "version": "0.1.0",
+  "description": "Turn any SVG icon into an animated Lottie: draw-on and motion presets, zero dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=22" },
+  "repository": { "type": "git", "url": "git+https://github.com/oim-media/svg-to-lottie.git" },
+  "keywords": ["svg", "lottie", "animation", "icons", "bodymovin"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.20.0"
+}
