@@ -19,6 +19,8 @@ const { lottie, warnings, loops } = svgToLottie(svgString, { preset: "draw", col
 lottieWeb.loadAnimation({ container, renderer: "svg", loop: loops, autoplay: true, animationData: lottie });
 ```
 
+The Lottie frame is the viewBox plus 20% of its size on each side, so a hop or a pulse never runs past the edge.
+
 ## Presets
 
 | Preset | What it does | Frames (60 fps) | Loops |

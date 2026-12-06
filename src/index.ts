@@ -6,11 +6,11 @@
 
 import { parseSvg } from "./svg-shapes.js";
 import { toLottieDoc, type LottieDoc } from "./lottie.js";
-import { applyPreset, PRESETS, type Preset } from "./presets.js";
+import { applyPreset, PRESETS, withRoomToMove, type Preset } from "./presets.js";
 
 export { parseSvg, type ParsedSvg, type ShapeItem } from "./svg-shapes.js";
 export { toLottieDoc, parseColor, opsToBeziers, type LottieDoc } from "./lottie.js";
-export { applyPreset, PRESETS, type Preset } from "./presets.js";
+export { applyPreset, PRESETS, withRoomToMove, type Preset } from "./presets.js";
 export { normalizePathData, type PathOp } from "./path-data.js";
 
 export interface SvgToLottieResult {
@@ -28,5 +28,6 @@ export function svgToLottie(svg: string, opts: { preset: Preset; color?: string 
   const warnings = [...parsed.warnings];
   const lottie = toLottieDoc(parsed, PRESETS[opts.preset].frames, warnings);
   applyPreset(lottie, opts.preset);
+  withRoomToMove(lottie);
   return { lottie, warnings, loops: PRESETS[opts.preset].loops };
 }
