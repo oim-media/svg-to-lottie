@@ -59,8 +59,8 @@ describe("svgToLottie presets", () => {
     const { lottie, loops } = svgToLottie(icon, { preset: "drop" });
     expect(loops).toBe(false);
     const p = lottie.layers[0].ks.p as any;
-    expect(p.k[0].s[1]).toBeLessThan(12);
-    expect(p.k.at(-1).s).toEqual([12, 12, 0]);
+    expect(p.k[0].s[1]).toBeLessThan(lottie.h / 2);
+    expect(p.k.at(-1).s).toEqual([lottie.w / 2, lottie.h / 2, 0]);
     expect((lottie.layers[0].ks.o as any).k[0].s).toEqual([0]);
   });
 
@@ -80,5 +80,16 @@ describe("svgToLottie presets", () => {
 
   it("rejects an unknown preset", () => {
     expect(() => svgToLottie(icon, { preset: "explode" as Preset })).toThrow(/preset/);
+  });
+
+  it.each(Object.keys(PRESETS) as Preset[])("%s: leaves room around the icon so its motion stays in the frame", (preset) => {
+    // float lifted the icon 6% and hop 18% out of a frame the size of the viewBox, cutting its top off.
+    const { lottie } = svgToLottie(icon, { preset });
+    expect([lottie.w, lottie.h]).toEqual([33.6, 33.6]);
+    const p = lottie.layers[0].ks.p;
+    const ys = p.a ? p.k.map((k) => k.s[1]) : [p.k[1]];
+    // The icon is 24 tall around its centre; drop starts above the frame while it is still invisible.
+    const visible = preset === "drop" ? ys.slice(1) : ys;
+    for (const y of visible) expect(y - 12).toBeGreaterThanOrEqual(0);
   });
 });

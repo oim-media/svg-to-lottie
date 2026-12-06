@@ -96,3 +96,22 @@ export function applyPreset(doc: LottieDoc, preset: Preset): void {
   }
   motion(preset, ks, doc.h);
 }
+
+/** The share of the icon's size left free on each side: hop lifts it 18%, pulse grows it 12%. */
+const ROOM = 0.2;
+
+/**
+ * Grows the frame around the icon in place so its motion stays inside it. Every preset gets
+ * the same room, so an icon is the same size in its box whatever it does.
+ */
+export function withRoomToMove(doc: LottieDoc): void {
+  const r3 = (v: number) => Math.round(v * 1000) / 1000;
+  const m = r3(ROOM * Math.max(doc.w, doc.h));
+  doc.w = r3(doc.w + 2 * m);
+  doc.h = r3(doc.h + 2 * m);
+  const shift = (v: number[]) => [r3(v[0] + m), r3(v[1] + m), ...v.slice(2)];
+  for (const { ks } of doc.layers) {
+    if (ks.p.a) ks.p.k = ks.p.k.map((key) => ({ ...key, s: shift(key.s) }));
+    else ks.p.k = shift(ks.p.k);
+  }
+}
